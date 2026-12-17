@@ -13,6 +13,7 @@ The notebook fits a pristine WSe₂ lattice to an initial set of sparse scanning
 | [WSe2_Adaptive_Lattice_Vacancy_Detection.ipynb](WSe2_Adaptive_Lattice_Vacancy_Detection.ipynb) | Main notebook with the detector, synthetic calibration, grouped EMSeek evaluation, timing and mask robustness checks, and the border-error analysis. |
 | [WSe2_Vacancy_Detection_Submission_Summary.docx](WSe2_Vacancy_Detection_Submission_Summary.docx) | Two-page manuscript covering the method, results, limitations, and next steps for experimental STEM. |
 | [wse2_submission_results/](wse2_submission_results/) | Saved calibration, benchmark, localization and timing CSVs, plus the budget, failure-case and image-edge figures. The notebook can regenerate these outputs. |
+| [wse2_submission_results/predicted_bbox/](wse2_submission_results/predicted_bbox/) | Predicted vacancy locations for all 107 images using the locked EMSeek-refined setting, in the same text format as EMSeek's reference boxes. |
 | [EMSeek/atomic_defects/WSe2/](EMSeek/atomic_defects/WSe2/) | [EMSeek WSe₂ data](https://huggingface.co/datasets/gary23ai/EMSeek/tree/main/atomic_defects/WSe2). The notebook reads STEM images from `image/` and reference box centers from `bbox/`. The dataset also provides pixel-wise annotations in `label/`. |
 | [LICENSE](LICENSE) | License for the repository code. See the EMSeek dataset card for the dataset license and citation. |
 
@@ -42,6 +43,18 @@ jupyter lab WSe2_Adaptive_Lattice_Vacancy_Detection.ipynb
 The notebook finds the bundled data relative to the kernel's working directory. If your data live elsewhere, set `WSE2_ROOT` to the absolute path of the `WSe2` directory before starting Jupyter. It writes outputs to `wse2_submission_results/` by default. Set `WSE2_RESULTS_DIR` to a separate directory to keep a new run apart from the supplied results.
 
 The complete run includes repeated fits over multiple starting masks. For a shorter timing audit, set `AUDIT_FRAMES_PER_GROUP = 2` in Section 7. The main benchmark and edge analysis still use all 77 retrospective test frames.
+
+## Exported predictions
+
+Section 10 of the notebook regenerates the [prediction files](wse2_submission_results/predicted_bbox/).
+The export includes development and retrospective test frames using the initial sampling draw from the
+main benchmark. Each frame has a matching filename, such as
+[`87.txt`](wse2_submission_results/predicted_bbox/87.txt), with one row per predicted vacancy.
+
+Rows contain `class_id x_center y_center width height`. Coordinates and dimensions are normalized
+by image size. Class `0` represents a vacancy call. Each predicted center has a nominal 7 × 7 pixel
+box, which shrinks symmetrically near image edges to stay in frame. The box size follows the annotation
+convention, and the detector estimates the center.
 
 ## Main result
 
