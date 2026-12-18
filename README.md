@@ -1,4 +1,4 @@
-# Reconstruction-Free WSe₂ Vacancy Detection from Sparse STEM
+# Adaptive Lattice Fitting for WSe₂ Vacancy Detection from Sparse STEM Measurements
 
 Submission for **Problem 1.25, Reconstruction-Free Defect Detection from Sparse STEM Measurements**, in the [Machine Learning for Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/).
 
